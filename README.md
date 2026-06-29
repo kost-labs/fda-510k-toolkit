@@ -36,7 +36,6 @@ artifacts (traceability checklist, gap report, remediation backlog).
 
 - `.claude-plugin/` — `marketplace.json` + `plugin.json` (plugin packaging)
 - `skills/fda-510k-audit/` — the skill (SKILL.md, references/, templates/, scripts/)
-- `docs/superpowers/research/` — generic research notes behind the reference files
 
 ## Validation scenarios
 
