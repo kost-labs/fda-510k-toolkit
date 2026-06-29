@@ -20,3 +20,30 @@ def test_scan_missing_dir_records_error():
     mod = load()
     result = mod.scan("/no/such/path/xyz")
     assert result["errors"], "missing dir should record an error, not raise"
+
+def test_scan_detects_signals(tmp_path):
+    mod = load()
+    (tmp_path / "pyproject.toml").write_text("[project]\nname='x'\n")
+    (tmp_path / "requirements.txt").write_text("requests\n")
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_a.py").write_text("def test_a(): pass\n")
+    (tmp_path / ".github" / "workflows").mkdir(parents=True)
+    (tmp_path / ".github" / "workflows" / "ci.yml").write_text("on: push\n")
+    (tmp_path / "sbom.json").write_text("{}")
+    (tmp_path / "risk").mkdir()
+    (tmp_path / ".git").mkdir()
+    r = mod.scan(str(tmp_path))
+    assert "python" in r["languages"]
+    assert "requirements.txt" in r["dependency_manifests"]
+    assert any("tests" in d for d in r["test_dirs"])
+    assert any("ci.yml" in c for c in r["ci_files"])
+    assert r["sbom_present"] is True
+    assert r["evidence_dirs"]["risk"] is True
+    assert r["evidence_dirs"]["regulatory"] is False
+    assert r["vcs"]["git"] is True
+
+def test_scan_empty_repo_has_empty_sections(tmp_path):
+    mod = load()
+    r = mod.scan(str(tmp_path))
+    assert r["languages"] == []
+    assert r["sbom_present"] is False
