@@ -25,3 +25,13 @@ writes the three output artifacts.
 
 - `.claude/skills/fda-510k-audit/` — the skill (SKILL.md, references/, templates/, scripts/)
 - `docs/superpowers/research/` — generic research notes behind the reference files
+
+## Validation scenarios
+
+Sanity-check the skill against representative cases and confirm the device profile scales each
+domain's expectations and that all three artifacts are produced and internally consistent:
+
+1. A Basic-Documentation-Level device (no Enhanced triggers).
+2. An Enhanced-Documentation-Level device (probable risk of serious injury pre-mitigation).
+3. A cyber device with an SBOM present.
+4. A device with a low-risk supporting ML function (AI/ML domain stays proportionate, not over-audited).
