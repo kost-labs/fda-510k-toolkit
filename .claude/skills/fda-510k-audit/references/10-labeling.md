@@ -105,7 +105,7 @@ Limitations describe boundaries of the device's validated performance and intend
 
 ### Regulatory basis
 
-21 CFR 820.20 and 21 CFR Part 830 require UDI on device labels. For **stand-alone software** (software-only devices not supplied in physical packaging), 21 CFR 801.50 governs UDI conveyance.
+21 CFR 801.20 and 21 CFR Part 830 require UDI on device labels. For **stand-alone software** (software-only devices not supplied in physical packaging), 21 CFR 801.50 governs UDI conveyance.
 
 ### 21 CFR 801.50 — Stand-alone software UDI display
 

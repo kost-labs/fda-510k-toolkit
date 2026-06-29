@@ -141,7 +141,7 @@ This distinction directly affects both product code eligibility and PCCP applica
 | Type | Definition | Submission treatment |
 |------|-----------|---------------------|
 | **Nonadaptive (locked)** | Model parameters are fixed at submission; outputs are deterministic for a given input | Standard 510(k) covers the device as cleared; PCCP only if pre-planning future model updates |
-| **Adaptive** | Model parameters update based on new data during deployment | PCCP required to pre-authorize updates without new submissions; each unplanned update that constitutes a modification may otherwise require a new 510(k) |
+| **Adaptive** | Model parameters update based on new data during deployment | A PCCP may be used (voluntarily) to pre-authorize updates without a new submission; without one, each qualifying modification may require a new submission |
 
 > **Product code note:** Certain product codes (e.g., QIH — automated radiological image processing software under 892.2050) explicitly require **nonadaptive** ML; adaptive algorithms are excluded from scope. Verify product code scope live in the FDA Product Classification Database before assigning a code.
 
