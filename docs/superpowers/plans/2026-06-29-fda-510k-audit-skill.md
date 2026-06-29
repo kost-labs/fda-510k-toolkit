@@ -391,10 +391,18 @@ def depth_is_top(rel: str) -> bool:
 Run: `cd .claude/skills/fda-510k-audit/scripts && python3 -m pytest tests/test_scan_repo.py -v`
 Expected: PASS (4 passed)
 
-- [ ] **Step 5: Smoke-test the CLI on this repo**
+- [ ] **Step 5: Smoke-test the CLI against a marker-rich temp dir**
 
-Run: `cd .claude/skills/fda-510k-audit/scripts && python3 scan-repo.py ../../../.. --out /tmp/evidence-index.json && python3 -c "import json;d=json.load(open('/tmp/evidence-index.json'));print(d['languages'],d['vcs'])"`
-Expected: prints a list including `python` and `{'git': True}`
+(Scanning this repo's root would correctly report `languages: []` — it has no root-level Python/JS manifest — so smoke-test against a dir that has markers.)
+Run:
+```bash
+cd .claude/skills/fda-510k-audit/scripts
+TMP=$(mktemp -d); printf "[project]\nname='x'\n" > "$TMP/pyproject.toml"; mkdir -p "$TMP/tests" "$TMP/.git"; printf "{}" > "$TMP/sbom.json"
+python3 scan-repo.py "$TMP" --out "$TMP/evidence-index.json" >/dev/null
+python3 -c "import json;d=json.load(open('$TMP/evidence-index.json'));print(d['languages'],d['sbom_present'],d['vcs'])"
+rm -rf "$TMP"
+```
+Expected: prints `['python'] True {'git': True}`
 
 - [ ] **Step 6: Commit**
 
