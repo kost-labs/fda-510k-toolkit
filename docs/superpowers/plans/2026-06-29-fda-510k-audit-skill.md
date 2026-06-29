@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- **Generic / public:** No company, device, or product name appears anywhere — in skill files, templates, scripts, tests, or docs. Verbatim rule.
+- **Generic / public:** No company, device, or product name appears anywhere — in skill files, templates, scripts, tests, or docs (including this plan and the spec). Verbatim rule. Enforcement: forbidden terms live ONLY in a gitignored scratch file `.superpowers/sdd/denylist.txt` (one per line); name-checks grep that file (`grep -IilF -f .superpowers/sdd/denylist.txt …`) so no tracked/shipping file ever spells a client name. Shipped tests must NOT grep for a specific client name (meaningless in a public repo).
 - **No device facts in-repo:** Device-specific data lives only in the target project's runtime-generated `device-profile.md`.
 - **Reference files:** one level deep from `SKILL.md`; any file >100 lines opens with a table of contents; each pins a "written against" guidance version/date and links the live FDA landing page; each instructs live re-verification of guidance currency and FDA consensus-standard recognition numbers (never hardcode recognition numbers).
 - **Paths:** forward slashes only; no `@path` auto-loading links in skill files.
@@ -108,9 +108,10 @@ description: Use when auditing a medical-device software codebase for FDA 510(k)
 Run: `python3 -c "import re,sys; t=open('.claude/skills/fda-510k-audit/SKILL.md').read(); m=re.match(r'^---\n(.*?)\n---', t, re.S); assert m, 'no frontmatter'; assert 'name: fda-510k-audit' in m.group(1); assert 'description:' in m.group(1); print('frontmatter OK')"`
 Expected: prints `frontmatter OK`
 
-- [ ] **Step 6: Verify no forbidden names anywhere**
+- [ ] **Step 6: Verify no forbidden (device/company) names in the skill tree**
 
-Run: `! grep -rIn -i -e 'resonait' -e 'resonai' . --include='*.md' --include='*.py' 2>/dev/null && echo "clean"`
+The forbidden-term list lives in a gitignored scratch file `.superpowers/sdd/denylist.txt` (one term per line) so no tracked file ever spells a client name. If it is missing, create it with the terms you were given.
+Run: `! grep -rIiF -f .superpowers/sdd/denylist.txt .claude/skills/fda-510k-audit 2>/dev/null && echo "clean"`
 Expected: prints `clean`
 
 - [ ] **Step 7: Commit**
@@ -508,7 +509,7 @@ git commit -m "feat: scan-repo.py evidence collectors"
 
 - [ ] **Step 5: Verify templates contain no forbidden names and are non-empty**
 
-Run: `for f in .claude/skills/fda-510k-audit/templates/*.md; do test -s "$f" || { echo "EMPTY $f"; exit 1; }; done && ! grep -rIn -i -e 'resonait' .claude/skills/fda-510k-audit/templates && echo "templates OK"`
+Run: `for f in .claude/skills/fda-510k-audit/templates/*.md; do test -s "$f" || { echo "EMPTY $f"; exit 1; }; done && ! grep -rIiF -f .superpowers/sdd/denylist.txt .claude/skills/fda-510k-audit/templates && echo "templates OK"`
 Expected: prints `templates OK`
 
 - [ ] **Step 6: Commit**
@@ -555,7 +556,6 @@ assert "Written against" in t, "missing currency line"
 assert "## " in t or "Contents" in t, "missing TOC/sections"
 assert "892.2050" in t, "missing worked example"
 assert "device-profile.md" in t, "missing output instruction"
-assert not re.search(r"resonait", t, re.I), "forbidden name"
 print("00 guide OK")
 PY`
 Expected: prints `00 guide OK`
@@ -603,10 +603,13 @@ for f in ["01-regulatory-strategy","02-software-documentation","03-risk-manageme
     assert "Written against" in t, f+": missing currency line"
     assert "Required artifacts" in t, f+": missing required-artifacts checklist"
     assert "- [ ]" in t or "- " in t, f+": missing checklist items"
-    assert not re.search("resonait",t,re.I), f+": forbidden name"
 print("01-05 OK")
 PY`
 Expected: prints `01-05 OK`
+
+Then verify no forbidden client name leaked in:
+Run: `! grep -rIiF -f .superpowers/sdd/denylist.txt .claude/skills/fda-510k-audit/references/0[1-5]-*.md 2>/dev/null && echo "names clean"`
+Expected: prints `names clean`
 
 - [ ] **Step 7: Commit**
 
@@ -660,12 +663,15 @@ for f in ["06-quality-system","07-usability-human-factors","08-ai-ml","09-clinic
     t=open(base+f+".md").read()
     assert "Written against" in t, f+": missing currency line"
     assert "Required artifacts" in t, f+": missing required-artifacts checklist"
-    assert not re.search("resonait",t,re.I), f+": forbidden name"
 d=open(base+"disclaimer.md").read()
 assert "not regulatory or legal advice" in d.lower()
 print("06-10 + disclaimer OK")
 PY`
 Expected: prints `06-10 + disclaimer OK`
+
+Then verify no forbidden client name leaked in:
+Run: `! grep -rIiF -f .superpowers/sdd/denylist.txt .claude/skills/fda-510k-audit/references/0[6-9]-*.md .claude/skills/fda-510k-audit/references/10-*.md 2>/dev/null && echo "names clean"`
+Expected: prints `names clean`
 
 - [ ] **Step 8: Commit**
 
@@ -776,7 +782,6 @@ git commit -m "feat: add evidence map and complete SKILL.md workflow"
 
 ```python
 # .claude/skills/fda-510k-audit/scripts/tests/test_skill_structure.py
-import re
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[2]  # .../fda-510k-audit
@@ -794,11 +799,6 @@ def test_required_files_present():
         "09-clinical-performance.md","10-labeling.md"]]
     missing = [m for m in must if not (SKILL / m).exists()]
     assert not missing, f"missing: {missing}"
-
-def test_no_forbidden_names():
-    for p in SKILL.rglob("*"):
-        if p.suffix in {".md",".py"}:
-            assert not re.search("resonait", p.read_text(), re.I), f"forbidden name in {p}"
 
 def test_every_reference_is_signposted_in_skill_md():
     skill_md = (SKILL / "SKILL.md").read_text()
@@ -855,8 +855,8 @@ Read `SKILL.md` frontmatter `description` and confirm it (a) is third person, (b
 
 - [ ] **Step 3: Full test suite + name scan**
 
-Run: `cd .claude/skills/fda-510k-audit/scripts && python3 -m pytest tests/ -q && cd - && ! grep -rIn -i resonait . --include='*.md' --include='*.py' && echo "ALL GREEN"`
-Expected: prints test summary then `ALL GREEN`
+Run: `cd .claude/skills/fda-510k-audit/scripts && python3 -m pytest tests/ -q; cd - >/dev/null && ! git ls-files -z | xargs -0 grep -IilF -f .superpowers/sdd/denylist.txt && echo "ALL GREEN"`
+Expected: prints test summary then `ALL GREEN` (the denylist grep runs over TRACKED files only — the shipping truth — confirming no client/device name leaked into anything that will be published)
 
 - [ ] **Step 4: Commit**
 

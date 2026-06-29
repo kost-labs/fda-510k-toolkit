@@ -74,7 +74,7 @@ Caveat: fda.gov PDFs block automated fetch; many facts corroborated via Federal 
 ## G. AI/ML (partial — expand during implementation)
 - PCCP final guidance "Marketing Submission Recommendations for a Predetermined Change Control Plan for AI-Enabled Device Software Functions" Dec 2024. PDF https://www.fda.gov/media/166704/download. Pre-specify planned model modifications + methodology + impact assessment.
 - AI lifecycle draft guidance Jan 6, 2025 (comments due Apr 7, 2025): "Artificial Intelligence-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations."
-- GMLP guiding principles (FDA/Health Canada/MHRA, 2021; IMDRF N88:2025). For ResonAit: ML is narrow fallback classifier (MRI series-name ID after geometry matching) — proportionate treatment: algorithm description, training/test data provenance, performance validation of the classifier, failure-mode handling, but full PCCP likely not needed unless they plan continuous learning.
+- GMLP guiding principles (FDA/Health Canada/MHRA, 2021; IMDRF N88:2025). For a low-risk supporting ML function (example: a narrow fallback classifier behind a deterministic primary path) — proportionate treatment: algorithm description, training/test data provenance, performance validation of the classifier, failure-mode handling, but full PCCP likely not needed unless continuous learning is planned.
 
 ## TODO during implementation (not yet deeply researched)
 - IEC 62304 process/deliverable detail + software safety class A/B/C + SOUP.
