@@ -1,0 +1,27 @@
+# fda-501k-toolkit
+
+A generic Claude Code skill that audits a medical-device **software** codebase for FDA 510(k)
+submission readiness. It compares both regulatory documentation and engineering evidence against
+curated, citation-backed FDA reference files, then produces a traceability checklist, a narrative
+gap report, and a prioritized remediation backlog.
+
+> **Not regulatory or legal advice.** This is an internal gap-analysis aid, not an FDA pre-review.
+> Verify all guidance currency and FDA consensus-standard recognition numbers against live FDA
+> sources before relying on them.
+
+## What it audits
+
+Regulatory strategy, software documentation, risk management, software lifecycle, cybersecurity,
+quality system / design controls, usability / human factors, AI/ML, clinical / performance, and
+labeling.
+
+## Usage
+
+Open Claude Code in this repo and ask it to audit a target project (point it at the target path).
+The skill first builds a **device profile** in the target project, then audits each domain and
+writes the three output artifacts.
+
+## Layout
+
+- `.claude/skills/fda-510k-audit/` — the skill (SKILL.md, references/, templates/, scripts/)
+- `docs/superpowers/research/` — generic research notes behind the reference files
