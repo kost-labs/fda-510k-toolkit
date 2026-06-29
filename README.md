@@ -15,15 +15,27 @@ Regulatory strategy, software documentation, risk management, software lifecycle
 quality system / design controls, usability / human factors, AI/ML, clinical / performance, and
 labeling.
 
+## Install
+
+This repo is a Claude Code plugin marketplace. Add it and install the plugin:
+
+```
+/plugin marketplace add rhavekost/fda-501k-toolkit
+/plugin install fda-510k-audit@fda-501k-toolkit
+```
+
+Or clone it and open Claude Code in the repo to use the skill directly.
+
 ## Usage
 
-Open Claude Code in this repo and ask it to audit a target project (point it at the target path).
-The skill first builds a **device profile** in the target project, then audits each domain and
-writes the three output artifacts.
+Ask Claude to audit a target project (point it at the target path). The skill first builds a
+**device profile** in the target project, then audits each domain and writes the three output
+artifacts (traceability checklist, gap report, remediation backlog).
 
 ## Layout
 
-- `.claude/skills/fda-510k-audit/` — the skill (SKILL.md, references/, templates/, scripts/)
+- `.claude-plugin/` — `marketplace.json` + `plugin.json` (plugin packaging)
+- `skills/fda-510k-audit/` — the skill (SKILL.md, references/, templates/, scripts/)
 - `docs/superpowers/research/` — generic research notes behind the reference files
 
 ## Validation scenarios

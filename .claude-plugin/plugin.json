@@ -1,0 +1,13 @@
+{
+  "name": "fda-510k-audit",
+  "description": "Audit a medical-device software codebase for FDA 510(k) submission readiness — documentation and engineering-evidence gap analysis across software docs, IEC 62304, ISO 14971, cybersecurity/SBOM, QMSR design controls, human factors, AI/ML, and labeling.",
+  "version": "1.0.0",
+  "author": {
+    "name": "rhavekost",
+    "email": "rob@kostlabs.com"
+  },
+  "homepage": "https://github.com/rhavekost/fda-501k-toolkit",
+  "repository": "https://github.com/rhavekost/fda-501k-toolkit",
+  "license": "MIT",
+  "keywords": ["fda", "510k", "samd", "medical-device", "regulatory", "audit", "gap-analysis", "iec-62304", "iso-14971", "cybersecurity", "sbom", "qmsr", "human-factors", "skills"]
+}

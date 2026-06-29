@@ -1,0 +1,20 @@
+{
+  "name": "fda-501k-toolkit",
+  "description": "FDA 510(k) software-device submission-readiness auditor: gap analysis of regulatory documentation and engineering evidence against FDA software guidance and consensus standards.",
+  "owner": {
+    "name": "rhavekost",
+    "email": "rob@kostlabs.com"
+  },
+  "plugins": [
+    {
+      "name": "fda-510k-audit",
+      "description": "Audit a medical-device software codebase for FDA 510(k) submission readiness — documentation and engineering-evidence gap analysis across software docs, IEC 62304, ISO 14971, cybersecurity/SBOM, QMSR design controls, human factors, AI/ML, and labeling.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "rhavekost",
+        "email": "rob@kostlabs.com"
+      }
+    }
+  ]
+}
