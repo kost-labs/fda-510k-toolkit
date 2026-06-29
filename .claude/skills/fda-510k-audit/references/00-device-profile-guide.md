@@ -243,6 +243,8 @@ AMD1:2015 changed the classification basis from **severity alone** to **risk of 
 | System testing (5.7) | Required (AMD1) | Required | Required |
 | Release documentation (5.8) | Required | Required | Required |
 
+> **Note:** Software unit implementation (IEC 62304 §5.5.1) applies to all classes including Class A; only the documented unit-level verification records are required for Class B and C.
+
 Supporting processes (clauses 6–9: maintenance, risk management, configuration management, problem resolution) apply to all classes but scale in rigor with the safety class.
 
 ### SOUP obligations
@@ -295,7 +297,7 @@ If the device is a cyber device, the submission must include:
 
 ### Broader cybersecurity obligations
 
-Even for non-cyber-devices, FDA's premarket cybersecurity guidance ("Cybersecurity in Medical Devices: Quality System Considerations and Content of Premarket Submissions," final September 27, 2023; updated June 27, 2025) applies to any device that contains software and presents cybersecurity risk. Verify the current version at `fda.gov`.
+Even for non-cyber-devices, FDA's premarket cybersecurity guidance ("Cybersecurity in Medical Devices: Quality System Considerations and Content of Premarket Submissions," final September 27, 2023; updated June 27, 2025 (a later revision may exist — confirm the current version and date live at fda.gov before citing)) applies to any device that contains software and presents cybersecurity risk. Verify the current version at `fda.gov`.
 
 ### Profile action
 
@@ -332,9 +334,9 @@ Not all AI/ML present in a device is subject to AI/ML-specific regulatory obliga
 This distinction directly affects product code eligibility (see Section 2, QIH code):
 
 - **Nonadaptive (static/locked) ML:** The model parameters are fixed at the time of submission and do not change post-deployment. Outputs are deterministic for a given input. Standard 510(k) submission covers the device as cleared.
-- **Adaptive ML:** The model updates its parameters based on new data during deployment. Requires a Predetermined Change Control Plan (PCCP) if pre-authorized modifications are sought under FD&C Act 515C (21 USC 360e-4); otherwise, each update that meets the definition of a modification may require a new submission.
+- **Adaptive ML:** The model updates its parameters based on new data during deployment. Requires a Predetermined Change Control Plan (PCCP) if pre-authorized modifications are sought under FD&C Act §515C (21 U.S.C. 360e-4), added by FDORA §3308; otherwise, each update that meets the definition of a modification may require a new submission.
 
-> **PCCP guidance:** "Marketing Submission Recommendations for a Predetermined Change Control Plan for AI-Enabled Device Software Functions," final December 2024 (FR December 4, 2024).
+> **PCCP guidance:** "Marketing Submission Recommendations for a Predetermined Change Control Plan for AI-Enabled Device Software Functions," final December 2024 (FR December 4, 2024); statutory basis: FD&C Act §515C (21 U.S.C. 360e-4), added by FDORA §3308.
 
 > **AI lifecycle guidance:** "Artificial Intelligence-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations," draft January 2025. Verify current status at `fda.gov`.
 
