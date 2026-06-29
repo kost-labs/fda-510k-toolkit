@@ -146,7 +146,7 @@ The supporting processes apply to **all safety classes** but scale in rigor and 
 | SOUP list: title, manufacturer/supplier, version identifier | 8.1.2 | Required | Required | Required |
 | SOUP functional and performance requirements documented | 5.3.3 | Not required | Required | Required |
 | SOUP required hardware and software environment documented | 5.3.4 | Not required | Required | Required |
-| Architecture shows how SOUP is integrated (clause 5.3.6(c)) | 5.3.6 | Not required | Required | Required |
+| Architecture shows how SOUP is integrated (clause 5.3.6(c)) | 5.3.6(c) | Not required | Required | Required |
 | SOUP failure modes analyzed and incorporated into risk mgmt | 7.1.2(c) | Not required | Required | Required |
 | Published anomaly lists reviewed; impact on safety documented | 7.1.3 | Not required | Required | Required |
 

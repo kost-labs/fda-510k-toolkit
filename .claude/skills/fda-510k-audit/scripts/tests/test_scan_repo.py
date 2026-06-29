@@ -1,4 +1,4 @@
-import json, subprocess, sys, importlib.util
+import importlib.util
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scan-repo.py"
