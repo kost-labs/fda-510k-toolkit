@@ -5,6 +5,7 @@ Collects evidence only; it does not judge readiness. Standard library only.
 import argparse
 import json
 import os
+from fnmatch import fnmatch
 from pathlib import Path
 
 GENERATED_NOTE = (
@@ -57,7 +58,6 @@ def _walk_names(target: Path, errors: list[str], max_depth: int = 3):
 def _matches(name: str, patterns) -> bool:
     """Match a filename against patterns: globs (contain '*'), extensions
     (start with '.'), or exact names."""
-    from fnmatch import fnmatch
     for p in patterns:
         if "*" in p:
             if fnmatch(name, p):
@@ -68,6 +68,10 @@ def _matches(name: str, patterns) -> bool:
         elif name == p:
             return True
     return False
+
+
+def depth_is_top(rel: str) -> bool:
+    return len(Path(rel).parts) == 1
 
 
 def _collect(target: Path, errors: list[str]) -> dict:
@@ -92,7 +96,7 @@ def _collect(target: Path, errors: list[str]) -> dict:
             if _matches(name, markers):
                 build_systems.add(bs)
         if _matches(name, DEP_MANIFESTS):
-            dep_manifests.add(name)
+            dep_manifests.add(rel)
         if _matches(name, SBOM_MARKERS):
             sbom_present = True
         if is_dir and (lname == "tests" or lname == "test" or lname.endswith(".tests")):
@@ -113,10 +117,6 @@ def _collect(target: Path, errors: list[str]) -> dict:
         "evidence_dirs": evidence,
         "vcs": {"git": git},
     }
-
-
-def depth_is_top(rel: str) -> bool:
-    return len(Path(rel).parts) == 1
 
 
 def scan(target_dir: str) -> dict:
