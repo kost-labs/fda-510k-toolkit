@@ -17,18 +17,16 @@ labeling.
 
 ## Install
 
-This repo is a Claude Code plugin marketplace. Add it and install the plugin:
-
-```
-/plugin marketplace add rhavekost/fda-510k-toolkit
-/plugin install fda-510k-audit@fda-510k-toolkit
-```
-
-Or clone it and open Claude Code in the repo to use the skill directly.
-
-> **Renamed.** This repo was first published as `fda-501k-toolkit` (a typo). If you added that
-> marketplace, remove it with `/plugin marketplace remove fda-501k-toolkit` and add it again under
-> the name above. The plugin name, `fda-510k-audit`, has not changed.
+> **This repo is archived.** The `fda-510k-audit` skill now lives in the KostLabs skills
+> marketplace, which is where updates ship:
+>
+> ```
+> /plugin marketplace add kost-labs/skills
+> /plugin install regulated-software@kostlabs
+> ```
+>
+> If you added the old marketplace (`fda-501k-toolkit`, a typo, or `fda-510k-toolkit`), remove it
+> with `/plugin marketplace remove <name>`.
 
 ## Usage
 
