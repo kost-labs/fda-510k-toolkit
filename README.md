@@ -1,4 +1,4 @@
-# fda-501k-toolkit
+# fda-510k-toolkit
 
 A generic Claude Code skill that audits a medical-device **software** codebase for FDA 510(k)
 submission readiness. It compares both regulatory documentation and engineering evidence against
@@ -20,11 +20,15 @@ labeling.
 This repo is a Claude Code plugin marketplace. Add it and install the plugin:
 
 ```
-/plugin marketplace add rhavekost/fda-501k-toolkit
-/plugin install fda-510k-audit@fda-501k-toolkit
+/plugin marketplace add rhavekost/fda-510k-toolkit
+/plugin install fda-510k-audit@fda-510k-toolkit
 ```
 
 Or clone it and open Claude Code in the repo to use the skill directly.
+
+> **Renamed.** This repo was first published as `fda-501k-toolkit` (a typo). If you added that
+> marketplace, remove it with `/plugin marketplace remove fda-501k-toolkit` and add it again under
+> the name above. The plugin name, `fda-510k-audit`, has not changed.
 
 ## Usage
 
