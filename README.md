@@ -18,7 +18,7 @@ labeling.
 ## Install
 
 > **This repo is archived.** The `fda-510k-audit` skill now lives in the KostLabs skills
-> marketplace, which is where updates ship:
+> marketplace (https://github.com/kost-labs/skills), which is where updates ship:
 >
 > ```
 > /plugin marketplace add kost-labs/skills

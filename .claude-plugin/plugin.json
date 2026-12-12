@@ -6,8 +6,8 @@
     "name": "rhavekost",
     "email": "rob@kostlabs.com"
   },
-  "homepage": "https://github.com/rhavekost/fda-510k-toolkit",
-  "repository": "https://github.com/rhavekost/fda-510k-toolkit",
+  "homepage": "https://github.com/kost-labs/skills",
+  "repository": "https://github.com/kost-labs/fda-510k-toolkit",
   "license": "MIT",
   "keywords": ["fda", "510k", "samd", "medical-device", "regulatory", "audit", "gap-analysis", "iec-62304", "iso-14971", "cybersecurity", "sbom", "qmsr", "human-factors", "skills"]
 }
